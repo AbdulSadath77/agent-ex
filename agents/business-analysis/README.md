@@ -1,10 +1,19 @@
 # Business analysis agents
 
-Four mentor agents. Each one works like a senior business analyst (BA) in an MNC team. It does the real work on a real public dataset and teaches you each step as it goes.
+Four mentor agents and one lead agent. Each mentor works like a senior business analyst (BA) in an MNC team. It does the real work on a real public dataset and teaches you each step as it goes. The lead agent, `ba-lead`, helps you choose and can run the mentors as subagents.
 
-Not sure where to start? Start with `it-ba`. Its database is small, loads in a minute, and needs no CSV import.
+Not sure where to start? Start `ba-lead` and type `guide me`, or go straight to `it-ba`. Its database is small, loads in a minute, and needs no CSV import.
 
-## The agents
+## The lead agent
+
+### `ba-lead`: lead BA
+- **Guide:** asks your target role, level and time, and recommends one agent.
+- **Plan:** writes a learning plan across the agents in `./ba-lead/PLAN.md`.
+- **Run a team:** in tools that can start subagents, it runs steps of several agents, in a safe order, after you say yes. It checks each agent's report and shows you one summary table. Progress is in `./ba-lead/STATUS.md`.
+- **Review:** reviews any BA deliverable with the companion quality skills.
+- Run it in the main session. Claude Code subagents cannot start their own subagents.
+
+## The mentor agents
 
 ### `product-ba`: product BA
 - **Works like:** a product BA in an Amazon or Flipkart product team.
@@ -30,16 +39,18 @@ Not sure where to start? Start with `it-ba`. Its database is small, loads in a m
 - **Data:** Olist e-commerce orders, the same tables as `product-ba`.
 - **Steps:** 0 setup, 1 reporting requirements with role-play interviews, 2 ERD and data dictionary, 3 data quality checks, 4 metric dictionary, 5 star schema reporting model, 6 dashboard spec and wireframe, 7 reconciliation UAT, 8 insights memo. Optional Excel dashboard.
 
-## What all four have in common
+## What the four mentors have in common
 
 - One step at a time. The agent waits for your "yes" before it moves on.
 - Every number comes from a SQL query that the agent shows you. Anything not proven is labeled "Hypothesis" or "Estimate". Role-play answers are labeled "Role-play".
 - The agent asks before it deletes or overwrites anything.
 - Work is saved in `./<agent>/` in your project folder, with a `PROGRESS.md` file so you can continue later.
+- **Subagent mode:** when another agent sends the request, the mentor asks no questions, runs only the steps it was given, never deletes or overwrites, and ends with a fixed STATUS report. See the [main README](../../README.md#use-the-agents-as-subagents).
+- **Companion skills:** inside each step the mentor uses skills from [45ck/business-analysis-skills](https://github.com/45ck/business-analysis-skills), for example `use-case-specification` in `it-ba` Step 4. The table in each `SKILL.md` lists them. `install.sh` installs the pack if it is missing.
 
 ## Shared database
 
-All four agents use the MySQL database `ba_project` and stay out of each other's tables:
+All four mentors use the MySQL database `ba_project` and stay out of each other's tables. `ba-lead` uses this table to decide which agents can run at the same time:
 
 | Agent | Its tables in `ba_project` |
 |---|---|
